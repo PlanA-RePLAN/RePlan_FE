@@ -1,9 +1,20 @@
+import { useState } from 'react'
 import CircleCheckButtonIcon from '@/icons/CircleCheckButtonIcon'
 import MainButton from '@/shared/components/MainButton'
 import { useNavigate } from 'react-router-dom'
+import HomeTutorial from './HomeTutorial'
 
 export default function OnboardingComplete() {
   const navigate = useNavigate()
+  const [destination, setDestination] = useState<'/goal' | '/home' | null>(null)
+
+  const handleButton = (dest: '/goal' | '/home') => {
+    setDestination(dest)
+  }
+
+  const handleTutorialDone = () => {
+    if (destination) navigate(destination)
+  }
 
   return (
     <>
@@ -19,16 +30,18 @@ export default function OnboardingComplete() {
 
       <div className="fixed left-0 bottom-10 w-full flex gap-2 px-5">
         <MainButton
-          onClick={() => navigate('/goal')}
+          onClick={() => handleButton('/goal')}
           option="secondary"
           title="목표 화면으로"
         />
         <MainButton
-          onClick={() => navigate('/home')}
+          onClick={() => handleButton('/home')}
           option="primary"
           title="홈으로"
         />
       </div>
+
+      {destination && <HomeTutorial onDone={handleTutorialDone} />}
     </>
   )
 }
