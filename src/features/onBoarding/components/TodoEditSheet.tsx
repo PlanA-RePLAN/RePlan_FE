@@ -411,7 +411,7 @@ export default function TodoEditSheet({
                           value={repTime}
                           onClick={() => setRepTimeSheetOpen(true)}
                         />
-                        <p className="pt-2 text-xs font-medium text-bluegray-dark">
+                        <p className="pt-2 text-xs font-normal text-bluegray-dark">
                           반복 투두는 {repeatPeriodText[editRepeat]} 이 시간에
                           새로 만들어져요
                         </p>
