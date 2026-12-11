@@ -46,6 +46,13 @@ interface TodoEditSheetProps {
   onlyTitleAndTag?: boolean
 }
 
+const repeatPeriodText: Record<RepeatType, string> = {
+  없음: '',
+  데일리: '매일',
+  위클리: '매주',
+  먼슬리: '매달',
+}
+
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <p className="text-[16px] font-medium text-bluegray-black mb-2">
@@ -397,12 +404,18 @@ export default function TodoEditSheet({
                       onChange={handleRepToggle}
                     />
                     {repTimeEnabled && (
-                      <PickerRow
-                        icon={<ClockIcon />}
-                        label="반복 시간"
-                        value={repTime}
-                        onClick={() => setRepTimeSheetOpen(true)}
-                      />
+                      <>
+                        <PickerRow
+                          icon={<ClockIcon />}
+                          label="반복 시간"
+                          value={repTime}
+                          onClick={() => setRepTimeSheetOpen(true)}
+                        />
+                        <p className="pt-2 text-xs font-normal text-bluegray-dark">
+                          반복 투두는 {repeatPeriodText[editRepeat]} 이 시간에
+                          새로 만들어져요
+                        </p>
+                      </>
                     )}
                   </>
                 )}
@@ -443,6 +456,13 @@ export default function TodoEditSheet({
                 <AddItemIcon width={24} height={24} />
               </button>
             </div>
+            {editSubTodos.length === 0 && (
+              <div className="flex justify-center p-4 rounded-xl border border-dashed border-[#d9dbe0] bg-bluegray-light">
+                <p className="text-sm font-medium leading-normal tracking-[-0.21px] text-bluegray-dark">
+                  할 일이 크다면 하위 투두로 작게 나눠 보세요
+                </p>
+              </div>
+            )}
             <div className="flex flex-col gap-2">
               {editSubTodos.map((sub) => (
                 <div
